@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4.7
+    environment:
+      MYSQL_DATABASE: ${BOOKSHELF_MYSQL_DATABASE:-bookshelf}
+      MYSQL_USER: bookshelf
+      MYSQL_PASSWORD: bookshelf
+      MYSQL_ROOT_PASSWORD: bookshelf-local-root
+    ports:
+      - "127.0.0.1:${BOOKSHELF_MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -ubookshelf -p$$MYSQL_PASSWORD --silent"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 10s
+
+volumes:
+  mysql-data:
